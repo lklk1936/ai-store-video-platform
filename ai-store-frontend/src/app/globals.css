@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #3b82f6;
+  --secondary: #6366f1;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --dark: #1e293b;
+  --light: #f8fafc;
+}
+
+body {
+  font-family: Inter, system-ui, sans-serif;
+  background-color: var(--light);
+  color: var(--dark);
+}
+
+.dark body {
+  background-color: var(--dark);
+  color: var(--light);
+}
+
+.card {
+  @apply bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 transition-all duration-300 hover:shadow-lg;
+}
+
+.btn {
+  @apply px-4 py-2 rounded-md font-medium transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2;
+}
+
+.btn-primary {
+  @apply bg-primary text-white hover:bg-primary/90 focus:ring-primary/50;
+}
+
+.btn-secondary {
+  @apply bg-secondary text-white hover:bg-secondary/90 focus:ring-secondary/50;
+}
+
+.btn-outline {
+  @apply border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700;
+}
+
+.input {
+  @apply w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-primary/50 dark:bg-gray-700 dark:text-white;
+}
+
+.label {
+  @apply block text-sm font-medium mb-2;
+}
+
+.step-indicator {
+  @apply flex items-center justify-between mb-8;
+}
+
+.step {
+  @apply flex flex-col items-center;
+}
+
+.step-number {
+  @apply w-8 h-8 rounded-full flex items-center justify-center font-medium mb-2;
+}
+
+.step-number.active {
+  @apply bg-primary text-white;
+}
+
+.step-number.completed {
+  @apply bg-success text-white;
+}
+
+.step-number.pending {
+  @apply bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-400;
+}
+
+.step-line {
+  @apply flex-1 h-0.5 mx-4;
+}
+
+.step-line.active {
+  @apply bg-primary;
+}
+
+.step-line.completed {
+  @apply bg-success;
+}
+
+.step-line.pending {
+  @apply bg-gray-200 dark:bg-gray-700;
+}
+
+.result-card {
+  @apply card mb-6;
+}
+
+.result-card-header {
+  @apply text-lg font-semibold mb-4 flex justify-between items-center;
+}
+
+.result-card-content {
+  @apply space-y-4;
+}
+
+.result-item {
+  @apply flex flex-col;
+}
+
+.result-item-label {
+  @apply text-sm font-medium text-gray-500 dark:text-gray-400 mb-1;
+}
+
+.result-item-value {
+  @apply text-base;
+}
+
+.action-buttons {
+  @apply flex space-x-2 mt-4;
+}
+
+.upload-area {
+  @apply border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg p-8 text-center hover:border-primary transition-colors duration-300;
+}
+
+.uploaded-file {
+  @apply flex items-center justify-between p-3 bg-gray-100 dark:bg-gray-700 rounded-md mb-2;
+}
+
+.file-preview {
+  @apply w-12 h-12 object-cover rounded;
+}
+
+.file-info {
+  @apply flex-1 ml-3;
+}
+
+.file-name {
+  @apply text-sm font-medium;
+}
+
+.file-size {
+  @apply text-xs text-gray-500 dark:text-gray-400;
+}
+
+.file-actions {
+  @apply flex space-x-2;
+}
+
+.loading-spinner {
+  @apply animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-primary;
+}
+
+.loading-container {
+  @apply flex flex-col items-center justify-center py-12;
+}
+
+.loading-text {
+  @apply mt-4 text-lg font-medium;
+}
+
+.loading-subtext {
+  @apply text-gray-500 dark:text-gray-400 mt-2;
+}

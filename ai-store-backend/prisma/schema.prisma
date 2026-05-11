@@ -1,0 +1,88 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  videoTasks VideoTask[]
+}
+
+model VideoTask {
+  id             Int      @id @default(autoincrement())
+  name           String
+  storeName      String
+  storeType      String
+  marketingGoal  String
+  videoStyle     String
+  referenceVideo String?
+  status         String   @default("pending")
+  aiResult       Json?
+  userId         Int
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  completedAt    DateTime?
+  
+  user      User       @relation(fields: [userId], references: [id])
+  materials Material[]
+}
+
+model Material {
+  id        Int      @id @default(autoincrement())
+  name      String
+  type      String
+  size      String
+  path      String
+  videoTaskId Int
+  createdAt DateTime @default(now())
+  
+  videoTask VideoTask @relation(fields: [videoTaskId], references: [id])
+}
+
+model SceneTemplate {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model StyleTemplate {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model PromptConfig {
+  id        Int      @id @default(autoincrement())
+  type      String
+  content   String
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ApiConfig {
+  id        Int      @id @default(autoincrement())
+  name      String
+  endpoint  String
+  apiKey    String?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
